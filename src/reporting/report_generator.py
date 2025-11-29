@@ -44,7 +44,7 @@ class ReportGenerator:
 
     def generate_report(self, student_info, violations, output_format='pdf'):
         """
-        Generate a comprehensive exam violation report
+        Generate a comprehensive interview violation report
         
         Args:
             student_info (dict): Student identification data

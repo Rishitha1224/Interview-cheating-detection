@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Interview Fraud Detection</title>
+  </head>
+  <body>
+    <h1>Start Interview Monitoring</h1>
+    <form action="/start" method="post">
+      <label>Candidate ID:</label>
+      <input
+        type="text"
+        name="candidate_id"
+        placeholder="candidate_001"
+        required
+      />
+      <button type="submit">Start Session</button>
+    </form>
+  </body>
+  <script>
+    document.getElementById("startForm").addEventListener("submit", async function(e) {
+      e.preventDefault();   // prevent page refresh
+
+      let candidateID = document.getElementById("candidate_id").value;
+
+      let response = await fetch("http://127.0.0.1:5000/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ candidate_id: candidateID })
+      });
+
+      let data = await response.json();
+      alert(data.message);
+      });
+  </script>
+</html>

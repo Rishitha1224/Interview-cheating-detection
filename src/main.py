@@ -66,9 +66,9 @@ def main():
 
     student_info = {
         'id': 'STUDENT_001',
-        'name': 'John Doe',
-        'exam': 'Final Examination',
-        'course': 'Computer Science 101'
+        'name': 'Rishitha R',
+        'interview': 'HR interview',
+        'course': 'Computer Science and Engineering',
     }
 
     
@@ -200,7 +200,7 @@ def main():
             video_recorder.record_frame(frame)
             
             # Show preview
-            cv2.imshow('Exam Proctoring', frame)
+            cv2.imshow('Interview fraud detection', frame)
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
                 
@@ -222,3 +222,12 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+####################################################
+
+def run_detection_session(candidate_id):
+    from datetime import datetime
+    from main import main as detection_main  # rename main.py's main() to detection_main()
+    session_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+    detection_main(session_id=session_id, candidate_id=candidate_id)
+    return session_id

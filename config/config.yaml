@@ -1,60 +1,131 @@
+# video:
+#   source: 0                   # 0 for default webcam
+#   resolution: [1280, 720]
+#   fps: 30
+#   recording_path: "./recordings"
+
+# screen:
+#   monitor_index: 0           # 0 for primary monitor
+#   fps: 15                    # Lower FPS for screen recording
+#   recording: true            # Enable/disable screen recording
+
+
+# detection:
+#   face:
+#     detection_interval: 5     # frames
+#     min_confidence: 0.8
+#   eyes:
+#     gaze_threshold: 2          # seconds
+#     blink_threshold: 0.3       # EAR threshold for blink detection
+#     gaze_sensitivity: 15       # pixels threshold for gaze detection
+#     consecutive_frames: 3      # frames for gaze change detection
+#   mouth:
+#     movement_threshold: 3     # consecutive frames
+#   multi_face:
+#     alert_threshold: 5        # frames
+#   objects:
+#     min_confidence: 0.65  # Detection confidence threshold
+#     detection_interval: 5 # frames between detections
+#     max_fps: 5            # Maximum detection frames per second
+#   audio_monitoring:
+#     enabled: true
+#     sample_rate: 16000
+#     energy_threshold: 0.001
+#     zcr_threshold: 0.35
+#     whisper_enabled: false  # Enable only when needed
+#     whisper_model: "tiny.en"
+        
+# logging:
+#   log_path: "./logs"
+#   alert_cooldown: 10          # seconds
+#   alert_system:
+#     voice_alerts: true  # Enable/disable voice alerts
+#     alert_volume: 0.8   # Volume level (0.0 to 1.0)
+#     cooldown: 10        # Minimum seconds between same alert
+
+
+# global:
+#   output_path: "./reports"
+
+# reporting:
+#   image_dir: "./reports/generated/images"  # New subdirectory for images
+#   output_dir: "./reports/generated"
+#   wkhtmltopdf_path: "C:/Program Files/wkhtmltopdf/bin/wkhtmltopdf.exe"
+#   severity_levels:
+#     FACE_DISAPPEARED: 1
+#     GAZE_AWAY: 2
+#     MOUTH_MOVING: 3
+#     MULTIPLE_FACES: 4
+#     OBJECT_DETECTED: 5
+#     AUDIO_DETECTED: 3
+
+
+# interview
+
 video:
-  source: 0                   # 0 for default webcam
-  resolution: [1280, 720]
-  fps: 30
+  source: 0                   # Laptop webcam
+  resolution: [1280, 720]     # HD video
+  fps: 30                    # Smooth face & gesture tracking
   recording_path: "./recordings"
 
 screen:
-  monitor_index: 0           # 0 for primary monitor
-  fps: 15                    # Lower FPS for screen recording
-  recording: true            # Enable/disable screen recording
+  monitor_index: 0           # Primary monitor
+  fps: 10                    # Lower FPS (less resource-heavy)
+  recording: true            # Capture screen to detect external resource use
 
 
 detection:
   face:
-    detection_interval: 5     # frames
-    min_confidence: 0.8
+    detection_interval: 5      # Detect every 5 frames
+    min_confidence: 0.8        # Face detection confidence
+
   eyes:
-    gaze_threshold: 2          # seconds
-    blink_threshold: 0.3       # EAR threshold for blink detection
-    gaze_sensitivity: 15       # pixels threshold for gaze detection
-    consecutive_frames: 3      # frames for gaze change detection
+    gaze_threshold: 3          # Seconds looking away before flagging
+    blink_threshold: 0.25      # EAR threshold (lower value more sensitive)
+    gaze_sensitivity: 20       # Pixel tolerance for tracking eye movement
+    consecutive_frames: 4      # More stable detection (reduced false flags)
+
   mouth:
-    movement_threshold: 3     # consecutive frames
+    movement_threshold: 4      # If mouth moving without speaking > 4 frames (possible whispering)
+
   multi_face:
-    alert_threshold: 5        # frames
+    alert_threshold: 3         # Faster detection if more than 1 face visible
+
   objects:
-    min_confidence: 0.65  # Detection confidence threshold
-    detection_interval: 5 # frames between detections
-    max_fps: 5            # Maximum detection frames per second
+    min_confidence: 0.70       # Slightly higher accuracy to detect mobile/earphones
+    detection_interval: 4      # Faster object detection
+    max_fps: 5
+
   audio_monitoring:
     enabled: true
     sample_rate: 16000
-    energy_threshold: 0.001
-    zcr_threshold: 0.35
-    whisper_enabled: false  # Enable only when needed
-    whisper_model: "tiny.en"
-        
+    energy_threshold: 0.002     # Higher sensitivity to background voice/noise
+    zcr_threshold: 0.40         # Detects non-human interference better
+    whisper_enabled: false      # Enable only if real-time transcription needed
+    whisper_model: "tiny.en"    # Small, fast model
+
+
 logging:
   log_path: "./logs"
-  alert_cooldown: 10          # seconds
+  alert_cooldown: 8             # Reduce alert delay to monitor real time
   alert_system:
-    voice_alerts: true  # Enable/disable voice alerts
-    alert_volume: 0.8   # Volume level (0.0 to 1.0)
-    cooldown: 10        # Minimum seconds between same alert
+    voice_alerts: true          # Audio warning to candidate
+    alert_volume: 0.85
+    cooldown: 8                 # Repeat alert faster if cheating continues
 
 
 global:
-  output_path: "./reports"
+  output_path: "./reports"      # Folder for final report and evidence
 
 reporting:
-  image_dir: "./reports/generated/images"  # New subdirectory for images
+  image_dir: "./reports/generated/images"
   output_dir: "./reports/generated"
   wkhtmltopdf_path: "C:/Program Files/wkhtmltopdf/bin/wkhtmltopdf.exe"
+
   severity_levels:
-    FACE_DISAPPEARED: 1
-    GAZE_AWAY: 2
-    MOUTH_MOVING: 3
-    MULTIPLE_FACES: 4
-    OBJECT_DETECTED: 5
-    AUDIO_DETECTED: 3
+    FACE_DISAPPEARED: 1         # Low severity
+    GAZE_AWAY: 2                # Medium severity
+    MOUTH_MOVING: 3             # Medium severity
+    AUDIO_DETECTED: 4           # High severity if external voices detected
+    MULTIPLE_FACES: 5           # Critical
+    OBJECT_DETECTED: 5          # Critical (phone, paper, Bluetooth device)

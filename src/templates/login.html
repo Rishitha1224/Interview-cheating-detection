@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Fraud Shield</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f4f6f8;
+      font-family: Poppins, sans-serif;
+    }
+    .box {
+      max-width: 400px;
+      margin: 100px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 { color: #1e2a38; }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #1e2a38;
+      color: white;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: bold;
+    }
+    button:hover { background: #16222e; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Enter your email" required>
+    <input type="password" id="password" placeholder="Enter your password" required>
+
+    <select id="role">
+      <option value="">Select your role</option>
+      <option value="interviewer">Interviewer</option>
+      <option value="candidate">Candidate</option>
+    </select>
+  
+    <button onclick="login()">Login</button>
+    
+  </div>
+
+<script>
+function login() {
+  const email = document.getElementById('email').value.trim();
+  const pass = document.getElementById('password').value.trim();
+  const role = document.getElementById('role').value;
+
+  if (!email || !pass || !role) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  // Redirection based on role
+  if (role === "interviewer") {
+    window.location.href = "interviewer.html";
+  } else {
+    window.location.href = "candidate.html";
+  }
+}
+</script>
+
+</body>
+</html>
+
+<!-- <!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Register - Fraud Shield</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div><h1 class="h1">Register</h1><div class="small">Create an interviewer or candidate account</div></div>
+        <div><a class="link" href="project.html">Home</a></div>
+      </div>
+
+      <form id="registerForm">
+        <label>Email</label>
+        <input class="form-control" name="email" type="email" required>
+        <label>Password</label>
+        <input class="form-control" name="password" type="password" required>
+        <label>Role</label>
+        <select class="form-control" name="role" required>
+          <option value="">Choose role</option>
+          <option value="interviewer">Interviewer</option>
+          <option value="candidate">Candidate</option>
+        </select>
+
+        <div class="mt">
+          <button class="btn" type="submit">Register</button>
+          <a class="link" style="margin-left:12px;" href="login.html">Already have account? Login</a>
+        </div>
+      </form>
+
+      <div id="msg" class="small mt"></div>
+    </div>
+  </div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const form = e.target;
+  const data = {
+    email: form.email.value.trim(),
+    password: form.password.value,
+    role: form.role.value
+  };
+  const res = await fetch('/api/register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const j = await res.json();
+  if (j.error) document.getElementById('msg').innerText = 'Error: ' + j.error;
+  else {
+    localStorage.setItem('token', j.token);
+    localStorage.setItem('role', j.role);
+    // Redirect to role dashboard
+    if (j.role === 'interviewer') location.href = 'interviewer.html';
+    else location.href = 'candidate.html';
+  }
+});
+</script>
+</body>
+</html> -->

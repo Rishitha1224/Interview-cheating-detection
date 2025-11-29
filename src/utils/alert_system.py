@@ -19,9 +19,9 @@ class AlertSystem:
             "MULTIPLE_FACES": "We detected multiple people",
             "OBJECT_DETECTED": "Unauthorized object detected",
             "GAZE_AWAY": "Please focus on your screen",
-            "MOUTH_MOVING": "Please maintain silence during exam",
-            "SPEECH_VIOLATION": "Speaking during exam is not allowed",
-            "VOICE_DETECTED": "We detected voice, Please maintain silence during the exam",
+            "MOUTH_MOVING": "",
+            "SPEECH_VIOLATION": "Wispering during interview is not allowed",
+            "VOICE_DETECTED": "Unexpected voice detected",
         }
         
     def _can_alert(self, alert_type):
